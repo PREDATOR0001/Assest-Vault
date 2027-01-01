@@ -1,0 +1,215 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Obsidian & Burnished Gold private-vault design tokens */
+    --background: 48 11% 96.5%;         /* #F7F7F5 */
+    --surface-subtle: 45 17% 93.7%;     /* #F2F0EB */
+    --foreground: 225 9% 8.6%;          /* #141518 */
+    --card: 0 0% 100%;                  /* #FFFFFF */
+    --card-foreground: 225 9% 8.6%;     /* #141518 */
+    --popover: 0 0% 100%;               /* #FFFFFF */
+    --popover-foreground: 225 9% 8.6%;
+    --primary: 225 9% 8.6%;             /* #141518 obsidian */
+    --primary-foreground: 0 0% 100%;    /* #FFFFFF */
+    --secondary: 39 36% 92.2%;          /* #F3ECE0 champagne wash */
+    --secondary-foreground: 38 66% 28%; /* #75501B burnished gold ink */
+    --muted: 45 12% 93.2%;              /* #EFEEE9 */
+    --muted-foreground: 220 4.5% 39.2%; /* #5F6268 */
+    --accent: 41 44% 94%;               /* #F7F2E7 */
+    --accent-foreground: 38 66% 30%;    /* #7E5619 */
+    --destructive: 353 51% 48%;         /* #B93C49 */
+    --destructive-foreground: 0 0% 100%;
+    --border: 45 14% 89%;               /* #E6E4DE */
+    --border-strong: 42 15% 80%;        /* #D3CFC6 */
+    --input: 42 14% 84%;                /* #DBD8D0 */
+    --ring: 38 59% 44%;                 /* #B4832E burnished gold */
+    --radius: 0.75rem;
+    /* Signature deep obsidian sidebar rail */
+    --sidebar: 220 17% 7.1%;            /* #0F1115 */
+    --sidebar-foreground: 45 14% 94%;   /* #F2F1EC */
+    --sidebar-muted: 220 7% 61%;        /* #95989F */
+    --sidebar-border: 220 12% 15%;      /* #22252B */
+    /* Semantic status tokens only */
+    --positive: 155 59% 30%;            /* #1F7A53 */
+    --warning: 35 74% 41%;              /* #B4741B */
+    --negative: 353 51% 48%;            /* #B93C49 */
+    --info: 213 48% 45%;                /* #3B6DA8 */
+  }
+
+  .dark {
+    --background: 225 14% 5.5%;         /* #0C0D10 */
+    --surface-subtle: 222 13% 8.5%;     /* #13151A */
+    --foreground: 45 12% 93%;           /* #EFEEE9 */
+    --card: 222 13% 9.2%;               /* #14161B */
+    --card-foreground: 45 12% 93%;
+    --popover: 222 13% 10.5%;
+    --popover-foreground: 45 12% 93%;
+    --primary: 40 58% 59%;              /* #D4AA56 champagne gold */
+    --primary-foreground: 220 17% 7%;
+    --secondary: 38 22% 16%;
+    --secondary-foreground: 40 60% 78%;
+    --muted: 222 11% 14%;
+    --muted-foreground: 220 7% 64%;
+    --accent: 38 24% 16%;
+    --accent-foreground: 40 64% 76%;
+    --destructive: 353 60% 60%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 222 11% 16.5%;
+    --border-strong: 222 11% 24%;
+    --input: 222 11% 20%;
+    --ring: 40 58% 59%;
+    --sidebar: 225 18% 4.5%;            /* #0A0B0E */
+    --sidebar-foreground: 45 14% 94%;
+    --sidebar-muted: 220 7% 60%;
+    --sidebar-border: 222 12% 13.5%;
+    --positive: 154 52% 52%;
+    --warning: 37 78% 58%;
+    --negative: 353 64% 64%;
+    --info: 214 62% 66%;
+  }
+
+  * {
+    @apply border-border;
+    box-sizing: border-box;
+  }
+
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    overflow-x: clip;
+    overscroll-behavior-x: none;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: "Manrope Variable", Manrope, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    min-height: 100dvh;
+    overflow-x: clip;
+    overscroll-behavior-x: none;
+  }
+
+  ::selection {
+    background: #F3ECE0;
+    color: #5C3F19;
+  }
+}
+
+@layer components {
+  .font-tabular {
+    font-variant-numeric: tabular-nums lining-nums;
+    letter-spacing: -0.012em;
+  }
+
+  .font-display {
+    font-family: "DM Serif Display", Georgia, serif;
+    letter-spacing: -0.015em;
+  }
+
+  .page-title {
+    @apply text-2xl font-semibold tracking-[-0.025em] md:text-[28px];
+  }
+
+  .section-title {
+    @apply text-sm font-semibold tracking-[-0.015em];
+  }
+
+  .eyebrow {
+    @apply text-[10.5px] font-semibold uppercase tracking-[0.14em] text-[#946821] dark:text-[#DFBE7D];
+  }
+
+  .surface {
+    @apply rounded-[18px] border border-border bg-card shadow-[0_1px_2px_rgba(20,21,24,0.03)];
+  }
+
+  .subtle-grid {
+    background-image: radial-gradient(circle at 1px 1px, hsl(var(--border-strong)) 1px, transparent 0);
+    background-size: 24px 24px;
+  }
+
+  .focus-ring {
+    @apply outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background;
+  }
+
+  .safe-bottom {
+    padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+  }
+}
+
+@layer utilities {
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: hsl(var(--border-strong)) transparent;
+  }
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    background: hsl(var(--border-strong));
+    border-radius: 999px;
+  }
+  .scrollbar-sidebar {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255, 255, 255, 0.14) transparent;
+  }
+  .scrollbar-sidebar::-webkit-scrollbar {
+    width: 4px;
+    height: 4px;
+  }
+  .scrollbar-sidebar::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  .scrollbar-sidebar::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.16);
+    border-radius: 999px;
+  }
+  .scrollbar-sidebar::-webkit-scrollbar-thumb:hover {
+    background: rgba(212, 170, 86, 0.42);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  .print-only {
+    display: block !important;
+  }
+  body {
+    background: #fff !important;
+    color: #202923 !important;
+  }
+  .print-sheet {
+    box-shadow: none !important;
+    border: none !important;
+    max-width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+  .print-avoid-break {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  @page {
+    size: A4 portrait;
+    margin: 14mm;
+  }
+}
