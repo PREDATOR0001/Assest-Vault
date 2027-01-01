@@ -76,9 +76,7 @@ business workspace and of its personal workspace.
 | Role | Read | Create/edit records | Settings | Members | Reset data |
 |---|---|---|---|---|---|
 | Owner | yes | yes | yes | yes (all roles) | yes |
-| Admin | yes | yes | yes | add/change/remove staff and viewer only | no |
-| Staff | yes | yes | no | no | no |
-| Viewer | yes | no | no | no | no |
+
 
 Personal workspaces are owned by the user and are never shared.
 All checks run on the server. The browser cannot pick a workspace for data
